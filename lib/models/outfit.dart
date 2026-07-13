@@ -24,7 +24,6 @@ class Outfit {
     String? name,
     List<ClothingItem>? items,
     String? occasion,
-    DateTime? generatedAt,
     bool? isLoved,
     String? aiComment,
   }) {
@@ -33,14 +32,37 @@ class Outfit {
       name: name ?? this.name,
       items: items ?? this.items,
       occasion: occasion ?? this.occasion,
-      generatedAt: generatedAt ?? this.generatedAt,
       isLoved: isLoved ?? this.isLoved,
       aiComment: aiComment ?? this.aiComment,
     );
   }
 
-  String get thumbnailUrl =>
-      items.isNotEmpty ? items.first.imageUrl : '';
-
   int get itemCount => items.length;
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'items': items.map((i) => i.toJson()).toList(),
+      'occasion': occasion,
+      'generatedAt': generatedAt.toIso8601String(),
+      'isLoved': isLoved,
+      'aiComment': aiComment,
+    };
+  }
+
+  factory Outfit.fromJson(Map<String, dynamic> json) {
+    return Outfit(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      items: (json['items'] as List)
+          .map((item) =>
+          ClothingItem.fromJson(item as Map<String, dynamic>))
+          .toList(),
+      occasion: json['occasion'] as String,
+      generatedAt: DateTime.parse(json['generatedAt'] as String),
+      isLoved: json['isLoved'] as bool? ?? false,
+      aiComment: json['aiComment'] as String?,
+    );
+  }
 }

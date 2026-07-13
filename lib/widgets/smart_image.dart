@@ -20,12 +20,11 @@ class SmartImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Empty URL
     if (imageUrl.isEmpty) {
       return _errorWidget();
     }
 
-    // Network image (starts with http)
+    // Network image
     if (!isLocal && imageUrl.startsWith('http')) {
       return Image.network(
         imageUrl,
@@ -53,7 +52,7 @@ class SmartImage extends StatelessWidget {
         );
       }
     } catch (e) {
-      // fall through
+      // fallthrough
     }
     return _errorWidget();
   }

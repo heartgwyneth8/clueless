@@ -44,13 +44,15 @@ class ClothingCard extends StatelessWidget {
               Expanded(
                 child: Stack(
                   children: [
-                    SizedBox(
-                      width: double.infinity,
-                      child: SmartImage(
-                        imageUrl: item.imageUrl,
-                        isLocal: item.isLocalImage,
-                        fit: BoxFit.cover,
-                        borderRadius: BorderRadius.circular(12),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: SmartImage(
+                          imageUrl: item.imageUrl,
+                          isLocal: item.isLocalFile,
+                          fit: BoxFit.cover,
+                        ),
                       ),
                     ),
                     if (item.isAIIdentified)

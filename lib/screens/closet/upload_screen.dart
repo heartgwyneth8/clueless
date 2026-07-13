@@ -21,7 +21,6 @@ class _UploadScreenState extends State<UploadScreen> {
   bool _isLoading = false;
   String? _errorMessage;
 
-  // Sample images fallback when camera/gallery not available
   static const List<String> _fallbackImages = [
     'https://lh3.googleusercontent.com/aida-public/AB6AXuBxD4zZeGLNvv4R_i0SeWIrrNTtETs6hRfFma-IcEKGsdNxsIP6DJO9KBkYBm4xu8hlj-1K9WrPGY7OE_bN7RhWm5oqjfGAz9D8hZNqGrYqy63EagIS1dYXPhwUSH19l0Q7v9mYMBfc_zbVtZNXtt87jryBzuYYdft9ial8JKr_kU7lDkv1xa1FXqLDVFcCx1fa792O2lGTtB8UEmCOc3Tn9NYYqOXuHDcDXbOCkCwSzgcGCiTVkoxy',
     'https://lh3.googleusercontent.com/aida-public/AB6AXuAKdxzAmBmGoP5P9jv1omeQTCdHshUHmZ1vvnZ3CINyURsKkwKn1GnS-YOHTfOyToB3T1f2jIjllZNEnkcJrRFiElCOLP2LM9aYEipN5jjHbPpDoQI5p7afLCWXT9ruWcM0sUOjUJJLddetu8FrS-oAgh_0g5V2zLxaPLxESwMGJWg7aSGk2oBUNYV4ZsAtQswFSUxwsIbvucFuahDn2zqYJtjTkYKQWdfoNtc4ek9hvuPB7SZmG5z-',

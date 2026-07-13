@@ -69,29 +69,6 @@ class _ClosetScreenState extends State<ClosetScreen> {
             centerTitle: true,
           ),
 
-          // Stats
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-              child: PlaidBackground(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      _stat('${widget.items.length}', 'Items'),
-                      Container(width: 1, height: 40, color: Colors.black26),
-                      _stat(
-                        '${widget.items.where((i) => i.isAIIdentified).length}',
-                        'AI Tagged',
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-
           // Filter
           SliverToBoxAdapter(
             child: Padding(

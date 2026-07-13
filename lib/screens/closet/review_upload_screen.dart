@@ -6,6 +6,7 @@ import '../../widgets/plaid_painter.dart';
 import '../../widgets/category_chip.dart';
 import '../../widgets/glossy_button.dart';
 import '../../widgets/smart_image.dart';
+import '../../services/image_service.dart';
 
 class ReviewUploadScreen extends StatefulWidget {
   final Function(ClothingItem) onConfirm;
@@ -219,18 +220,24 @@ class _ReviewUploadScreenState extends State<ReviewUploadScreen> {
             ),
             const SizedBox(height: 24),
 
-            // Confirm button
             GlossyButton(
               label: 'CONFIRM TO CLOSET',
               icon: Icons.check_circle,
-              onPressed: () {
+              onPressed: () async {
+                String finalImagePath = widget.imageUrl;
+
+                // Copy camera/gallery photos to permanent storage
+                if (widget.isLocalFile) {
+                  finalImagePath = await ImageService.saveImagePermanently(widget.imageUrl);
+                }
+
                 widget.onConfirm(
                   ClothingItem(
                     id: DateTime.now().millisecondsSinceEpoch.toString(),
                     name: _nameCtrl.text.trim().isEmpty
                         ? 'New Item'
                         : _nameCtrl.text.trim(),
-                    imageUrl: widget.imageUrl,
+                    imageUrl: finalImagePath,
                     category: _cats[_selectedCat].category,
                     isAIIdentified: true,
                     isLocalFile: widget.isLocalFile,
@@ -238,7 +245,6 @@ class _ReviewUploadScreenState extends State<ReviewUploadScreen> {
                 );
               },
             ),
-            const SizedBox(height: 16),
 
             // Cancel button
             GlossyButton(
