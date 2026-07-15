@@ -200,7 +200,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                   child: Column(
                     children: [
                       Text(
-                        "Cher's",
+                        "Clueless?",
                         style: GoogleFonts.bodoniModa(
                           fontSize: 56,
                           fontWeight: FontWeight.w700,
@@ -210,12 +210,12 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                         ),
                       ),
                       Text(
-                        'CLOSET',
+                        'Plan Your Outfit',
                         style: GoogleFonts.bodoniModa(
-                          fontSize: 56,
+                          fontSize: 28,
                           fontWeight: FontWeight.w900,
-                          letterSpacing: 8,
-                          color: AppTheme.onPrimaryContainer,
+                          letterSpacing: 3,
+                          color: Colors.black54,
                           height: 1.0,
                         ),
                       ),
@@ -224,33 +224,6 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                 ),
 
                 const SizedBox(height: 24),
-
-                // Tagline
-                SlideTransition(
-                  position: _slideAnimation,
-                  child: FadeTransition(
-                    opacity: _fadeAnimation,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 10,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppTheme.onPrimaryContainer,
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                      child: Text(
-                        'YOUR VIRTUAL STYLIST',
-                        style: GoogleFonts.spaceGrotesk(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 2.5,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
 
                 const Spacer(flex: 3),
 
@@ -265,7 +238,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                         children: [
                           // Quote
                           Text(
-                            '"I was searching for a challenge.\nAnd I found one: My Closet."',
+                            '"I was searching for a challenge.\nAnd I found one."',
                             textAlign: TextAlign.center,
                             style: GoogleFonts.bodoniModa(
                               fontSize: 16,
@@ -325,18 +298,6 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                             ),
                           ),
                           const SizedBox(height: 20),
-
-                          // Version
-                          Text(
-                            'v1.0 • Made with 💛',
-                            style: GoogleFonts.spaceGrotesk(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w500,
-                              letterSpacing: 1,
-                              color: AppTheme.onPrimaryContainer
-                                  .withOpacity(0.7),
-                            ),
-                          ),
                         ],
                       ),
                     ),
